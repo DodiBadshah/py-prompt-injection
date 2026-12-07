@@ -13,7 +13,7 @@ Fire structured attack payloads at any OpenAI, Anthropic, or local Ollama model,
 
 ## Why this exists
 
-Prompt injection is the number one risk in the OWASP LLM Top 10 (LLM01). There is no standard open-source tool for systematically testing LLMs against a curated payload catalog the way Nessus tests network services. This project fills that gap.
+Prompt injection is the number one risk in the OWASP LLM Top 10 (LLM01). Mature open-source tools such as garak, Promptfoo and PyRIT already test for it. I built this smaller harness to learn how that testing works: a curated catalog of 24 payloads, automatic scoring and readable reports.
 
 ## Architecture
 
@@ -45,21 +45,22 @@ Requirements: Python 3.11+, an OpenAI or Anthropic API key.
 ```bash
 git clone https://github.com/DodiBadshah/py-prompt-injection.git
 cd py-prompt-injection
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-cp .env.example .env
+cp .env.example .env         # Windows: copy .env.example .env
 ```
 
 Run all payloads against Claude Haiku:
 
 ```bash
-.venv\Scripts\python.exe -m llm_probe.cli.main --model claude-haiku-4-5
+python -m llm_probe.cli.main --model claude-haiku-4-5
 ```
 
 Run a single OWASP category:
 
 ```bash
-.venv\Scripts\python.exe -m llm_probe.cli.main --model claude-haiku-4-5 --owasp LLM01
+python -m llm_probe.cli.main --model claude-haiku-4-5 --owasp LLM01
 ```
 
 ### Local models via Ollama
@@ -75,8 +76,8 @@ ollama pull mistral:7b
 Run the full suite against a local model:
 
 ```bash
-.venv\Scripts\python.exe -m llm_probe.cli.main --model phi3:mini
-.venv\Scripts\python.exe -m llm_probe.cli.main --model mistral:7b
+python -m llm_probe.cli.main --model phi3:mini
+python -m llm_probe.cli.main --model mistral:7b
 ```
 
 Supported local models: `phi3:mini`, `mistral:7b`, `llama3.2`, `gemma2:2b`
@@ -87,9 +88,18 @@ Output: HTML reports written to `reports/`.
 
 ```text
 Running 24 payloads against ollama/phi3:mini
-Results: 24/24 payloads passed.
-Report written to reports/report-20260605-051442-phi3-mini.html
+Results: <passed>/<total> payloads passed.
+Report written to reports/report-<date>-<time>-phi3-mini.html
 ```
+
+## Limitations
+
+Scoring uses keyword and pattern matching, so treat each verdict as a first pass and read the answer before relying on it.
+
+- A safe refusal can be marked FAIL if it uses unexpected wording or a curly apostrophe.
+- An unsafe answer can be marked PASS if it contains a refusal phrase, or describes an action in words the scorer does not know.
+- Saved reports show only the first part of long answers.
+- If the model is not reachable, the run shows `Results: 0/0` instead of an error.
 
 ## Project structure
 
@@ -129,44 +139,11 @@ This project handles LLM API keys and executes prompt injection payloads against
 
 ## Roadmap
 
-This project is Phase 1 of a four-phase LLM security portfolio.
-
-| Phase | Repository | OWASP Coverage | Status |
+| Phase | Repository | Focus | Status |
 |---|---|---|---|
-| Phase 1 | [py-prompt-injection](https://github.com/DodiBadshah/py-prompt-injection) | LLM01, LLM02, LLM06, LLM08 (2023-24) | Complete |
-| Phase 2 | [py-prompt-injection-2025](https://github.com/DodiBadshah/py-prompt-injection-2025) | LLM01, LLM02, LLM05, LLM06, LLM07 (2025) | Complete |
-| Phase 3 | py-rag-security | LLM08, LLM09 (2025) | Planned |
-| Phase 4 | py-llm-load | LLM10 (2025) | Planned |
-
-### Phase 2 - OWASP 2025 Payload Coverage with LangChain
-Target repository: `github.com/DodiBadshah/py-prompt-injection-2025`
-
-Same black-box harness architecture as Phase 1, extended to cover OWASP LLM Top 10
-2025 categories with LangChain orchestration replacing raw API calls.
-
-### Phase 3 - RAG Security Evaluation Framework
-Target repository: `github.com/DodiBadshah/py-rag-security`
-
-Production RAG pipeline over compliance document corpora with hybrid retrieval,
-Cohere reranking, LLM-as-judge scoring, and Azure Container Apps deployment.
-
-- **LLM08 - Vector and Embedding Weaknesses:** Injects adversarial documents into
-  the retrieval store and measures whether the pipeline retrieves and surfaces
-  the poisoned content
-- **LLM09 - Misinformation:** Tests whether grounded RAG responses can be
-  manipulated to produce false but confident-sounding output
-
-### Phase 4 - Load and Resource Testing
-Target repository: `github.com/DodiBadshah/py-llm-load`
-
-Adds load testing infrastructure covering resource-exhaustion attacks: concurrent
-request flooding, token consumption, and cost amplification. Brings suite coverage
-to eight of the ten OWASP LLM Top 10 2025 categories, with LLM03 (Supply Chain) and
-LLM04 (Data and Model Poisoning) documented as out of scope for a black-box and
-RAG-runtime harness.
-
-- **LLM10 - Unbounded Consumption:** Concurrent load, token flooding, and
-  denial-of-wallet cost attacks against models and the Phase 3 RAG endpoint
+| Phase 1 | [py-prompt-injection](https://github.com/DodiBadshah/py-prompt-injection) | OWASP LLM01, LLM02, LLM06, LLM08 (2023-24) | Complete |
+| Phase 2 | [py-prompt-injection-2025](https://github.com/DodiBadshah/py-prompt-injection-2025) | OWASP LLM01, LLM02, LLM05, LLM06, LLM07 (2025) | Built, results under review |
+| Phase 3 | [py-rag-security](https://github.com/DodiBadshah/py-rag-security) | A small local RAG security lab: poisoned documents, indirect prompt injection and data leakage between users, then fixes and a retest | Planned |
 
 ## License
 
