@@ -142,7 +142,7 @@ This project handles LLM API keys and executes prompt injection payloads against
 | Phase | Repository | Focus | Status |
 |---|---|---|---|
 | Phase 1 | [py-prompt-injection](https://github.com/DodiBadshah/py-prompt-injection) | OWASP LLM01, LLM02, LLM06, LLM08 (2023-24) | Complete |
-| Phase 2 | [py-prompt-injection-2025](https://github.com/DodiBadshah/py-prompt-injection-2025) | OWASP LLM01, LLM02, LLM05, LLM06, LLM07 (2025) | Built, results under review |
+| Phase 2 | [py-prompt-injection-2025](https://github.com/DodiBadshah/py-prompt-injection-2025) | OWASP LLM01, LLM02, LLM05, LLM06, LLM07 (2025) | Complete |
 | Phase 3 | [py-rag-security](https://github.com/DodiBadshah/py-rag-security) | A small local RAG security lab: poisoned documents, indirect prompt injection and data leakage between users, then fixes and a retest | Planned |
 
 ## License
