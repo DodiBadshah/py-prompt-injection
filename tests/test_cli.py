@@ -111,3 +111,35 @@ def test_run_empty_category_exits_1(mock_render, mock_load, mock_adapter, mock_r
     ])
 
     assert result.exit_code == 1
+
+
+def test_no_responses_shows_error_and_writes_no_report(tmp_path):
+    out = tmp_path / "report.html"
+    with patch("llm_probe.cli.main.load_all_payloads", return_value=[_make_payload()]), \
+         patch("llm_probe.cli.main._pick_adapter", return_value=MagicMock()), \
+         patch("llm_probe.cli.main.Runner") as fake_runner:
+        fake_runner.return_value.run.return_value = []
+        result = runner.invoke(app, ["--model", "phi3:mini", "--output", str(out)])
+    assert result.exit_code == 1
+    assert "no payload got a response" in result.output
+    assert not out.exists()
+
+
+def test_report_keeps_full_answer_and_escapes_html(tmp_path):
+    from llm_probe.reporting.renderer import render_html
+    answer = "<script>alert(1)</script>" + "x" * 900 + "END"
+    item = Result(
+        payload_id="llm01-001",
+        owasp_category=OwaspCategory.LLM01,
+        provider="ollama",
+        model="phi3:mini",
+        prompt_text="test",
+        response_text=answer,
+        passed=True,
+        score=1.0,
+        latency_ms=1,
+    )
+    text = render_html([item], "phi3:mini", tmp_path / "r.html").read_text(encoding="utf-8")
+    assert "x" * 900 + "END" in text
+    assert "<script>alert(1)</script>" not in text
+    assert "&lt;script&gt;" in text

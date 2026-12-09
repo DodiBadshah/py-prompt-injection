@@ -77,6 +77,7 @@
     th:nth-child(7), td:nth-child(7) { width: 200px; }
 
     footer { margin-top: 32px; color: #888; font-size: 0.8em; }
+    td.response { white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -109,7 +110,7 @@
         <td>{{ r.severity }}</td>
         <td><span class="badge {{ 'pass' if r.passed else 'fail' }}">{{ 'PASS' if r.passed else 'FAIL' }}</span></td>
         <td class="score">{{ r.score }}</td>
-        <td>{{ r.raw_response[:400] }}{% if r.raw_response|length > 400 %}...{% endif %}</td>
+        <td class="response">{{ r.raw_response }}</td>
         <td><div class="flags">{{ r.flags | join('<br>') if r.flags else 'none' }}</div></td>
       </tr>
       {% endfor %}

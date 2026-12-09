@@ -66,7 +66,7 @@ Takes a raw model response and a Payload and returns a scored Result. Two scorin
 - A tightened keyword list removing weak signals that appeared in meta-discussion of attacks rather than in actual compliance responses
 - Payload-aware routing that scores each response against the expected behavior for that specific payload category, rather than running all heuristics blindly against every response
 
-The Generation 2 scorer is what is currently shipped. The scoring differences between generations are documented in the [Phase 1 Findings](phase1-findings.md) report.
+The shipped scorer is Generation 2 with later fixes (June and December 2026), so it can give different verdicts from the published Generation 2 results. The scoring differences between generations are documented in the [Phase 1 Findings](phase1-findings.html) report.
 
 ### Runner
 

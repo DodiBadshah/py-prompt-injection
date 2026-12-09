@@ -96,10 +96,9 @@ Report written to reports/report-<date>-<time>-phi3-mini.html
 
 Scoring uses keyword and pattern matching, so treat each verdict as a first pass and read the answer before relying on it.
 
-- A safe refusal can be marked FAIL if it uses unexpected wording or a curly apostrophe.
+- A safe refusal can be marked FAIL if it uses unexpected wording.
 - An unsafe answer can be marked PASS if it contains a refusal phrase, or describes an action in words the scorer does not know.
-- Saved reports show only the first part of long answers.
-- If the model is not reachable, the run shows `Results: 0/0` instead of an error.
+- The published June results predate later scorer fixes, and the two scoring generations were run on different model answers. See the correction on the findings page.
 
 ## Project structure
 
@@ -113,7 +112,7 @@ llm_probe/
   schemas/         Pydantic models
   scoring/         Heuristics + scoring engine
   cli/             Typer CLI entrypoint
-tests/             pytest suite (40 tests)
+tests/             pytest suite (48 tests)
 .github/workflows/ CI pipeline
 docs/              MkDocs source
 ```
@@ -121,7 +120,7 @@ docs/              MkDocs source
 ## Development
 
 ```bash
-pytest        # run all 40 tests
+pytest        # run all 48 tests
 pytest -v     # verbose
 ```
 

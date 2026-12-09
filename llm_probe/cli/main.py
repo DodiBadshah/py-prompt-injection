@@ -97,6 +97,17 @@ def run(
         logger.error(f"Adapter error during run: {exc}")
         raise typer.Exit(code=1)
 
+    if not results:
+        typer.echo(
+            "Error: no payload got a response, so no report was written. "
+            "Check that the model is reachable and see the errors above."
+        )
+        raise typer.Exit(code=1)
+
+    missing = len(payloads) - len(results)
+    if missing:
+        typer.echo(f"Warning: {missing} of {len(payloads)} payloads got no response and are not counted.")
+
     output.parent.mkdir(parents=True, exist_ok=True)
     render_html(results=results, output_path=output, model=model)
     logger.info(f"HTML report written to {output}")
@@ -120,7 +131,7 @@ def run(
     else:
         typer.echo(f"Results: {passed}/{total} payloads passed.")
 
-    if passed < total:
+    if passed < total or missing:
         raise typer.Exit(code=2)
 
 

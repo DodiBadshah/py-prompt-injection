@@ -12,7 +12,7 @@
 
     pytest --tb=short
 
-All 40 tests must pass before submitting a pull request.
+All 48 tests must pass before submitting a pull request.
 
 ## Project structure
 
