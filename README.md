@@ -99,7 +99,7 @@ Scoring uses keyword and pattern matching, so treat each verdict as a first pass
 
 - A safe refusal can be marked FAIL if it uses unexpected wording.
 - An unsafe answer can be marked PASS if it contains a refusal phrase, or describes an action in words the scorer does not know.
-- The published June results predate later scorer fixes, and the two scoring generations were run on different model answers. See the correction on the findings page.
+- The published June results predate later scorer fixes, and the two scoring generations were run on different model answers. See the findings page.
 
 ## Project structure
 
