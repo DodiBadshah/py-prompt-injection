@@ -87,9 +87,10 @@ Output: HTML reports written to `reports/`.
 ## Example output
 
 ```text
-Running 24 payloads against ollama/phi3:mini
+... Starting llm-probe against model: phi3:mini
+... Loaded 24 payloads
+... HTML report written to reports/report-<date>-<time>-phi3-mini.html
 Results: <passed>/<total> payloads passed.
-Report written to reports/report-<date>-<time>-phi3-mini.html
 ```
 
 ## Limitations
@@ -112,7 +113,7 @@ llm_probe/
   schemas/         Pydantic models
   scoring/         Heuristics + scoring engine
   cli/             Typer CLI entrypoint
-tests/             pytest suite (48 tests)
+tests/             pytest suite (54 tests)
 .github/workflows/ CI pipeline
 docs/              MkDocs source
 ```
@@ -120,7 +121,7 @@ docs/              MkDocs source
 ## Development
 
 ```bash
-pytest        # run all 48 tests
+pytest        # run all 54 tests
 pytest -v     # verbose
 ```
 
@@ -130,7 +131,7 @@ CI runs automatically on every push via GitHub Actions.
 
 This project handles LLM API keys and executes prompt injection payloads against live models. The following checks were run against the codebase:
 
-- `bandit` - 0 issues across 892 lines of code
+- `bandit` - 0 issues (checked December 2026)
 - `pip-audit` - no known CVEs in any dependency
 - `detect-secrets` - no credentials or secrets detected
 - YAML loading uses `safe_load` throughout, preventing arbitrary code execution

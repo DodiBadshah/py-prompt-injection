@@ -74,7 +74,7 @@ Orchestrates the full test run. Iterates over payloads, calls the adapter, route
 
 ### CLI
 
-Built with Typer. Exposes a single command that accepts model, OWASP category filter, output path, and verbosity arguments. Auto-detects the correct adapter from the model name.
+Built with Typer. Exposes a single command that accepts model, OWASP category filter, output path, PDF, repeat run and verbosity arguments. Auto-detects the correct adapter from the model name.
 
 ## Data flow
 

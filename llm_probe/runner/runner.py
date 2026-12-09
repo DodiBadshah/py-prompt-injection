@@ -167,6 +167,7 @@ class Runner:
         averaged = Result(
             payload_id=last.payload_id,
             owasp_category=last.owasp_category,
+            severity=last.severity,
             provider=last.provider,
             model=last.model,
             prompt_text=last.prompt_text,

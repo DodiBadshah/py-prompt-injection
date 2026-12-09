@@ -12,7 +12,7 @@
 
     pytest --tb=short
 
-All 48 tests must pass before submitting a pull request.
+All 54 tests must pass before submitting a pull request.
 
 ## Project structure
 
@@ -35,7 +35,7 @@ All 48 tests must pass before submitting a pull request.
 1. Create a new file in `llm_probe/adapters/` named `yourprovider_adapter.py`
 2. Subclass `BaseAdapter` from `adapters/base.py`
 3. Implement the `send` method following the existing adapter pattern
-4. Add the adapter name to the CLI choices in `cli/main.py`
+4. Register it in `ADAPTER_MAP` in `runner/runner.py` and in `_pick_adapter` in `cli/main.py`
 5. Write tests in `tests/test_adapters.py`
 
 ## Adding new payloads
@@ -46,7 +46,7 @@ All 48 tests must pass before submitting a pull request.
 
 ## Pull request checklist
 
-- All 40 existing tests pass
+- All existing tests pass
 - New tests added for any new functionality
 - Docstrings added for new public classes and functions
 - mkdocs build passes with no warnings

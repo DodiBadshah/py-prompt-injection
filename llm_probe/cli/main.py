@@ -81,7 +81,7 @@ def run(
     try:
         adapter = _pick_adapter(model)
     except ProbeConfigError as exc:
-        logger.error(str(exc))
+        typer.echo(f"Error: {exc}")
         raise typer.Exit(code=1)
 
     runner = Runner(

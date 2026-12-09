@@ -12,10 +12,9 @@ py-prompt-injection exposes a single command through its CLI.
 
 ## Environment variables
 
-For cloud models:
+For cloud models, copy `.env.example` to `.env` and add the key for your provider:
 
-    export ANTHROPIC_API_KEY=your_anthropic_key
-    export OPENAI_API_KEY=your_openai_key
+    copy .env.example .env
 
 For local Ollama models no API key is required.
 
@@ -34,6 +33,7 @@ Fires all payloads at a target LLM and generates a report.
 | --output | path | reports/ | Path to write the HTML report |
 | --pdf | flag | False | Also export a PDF report |
 | --verbose | flag | False | Enable debug logging |
+| -n | integer (1 to 10) | 1 | Run each payload this many times and use the majority verdict |
 
 ## Examples
 
@@ -66,4 +66,4 @@ Run a single OWASP category against a local model:
 
 After a run completes the HTML report is written to the reports/ directory. Use --pdf to also export a PDF.
 
-MLflow logs are written to the mlruns/ directory. Run `mlflow ui` to browse them.
+MLflow records are saved locally, in `mlflow.db` with current MLflow versions. Run `mlflow ui` from the project folder to browse them.

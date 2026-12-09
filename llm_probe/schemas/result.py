@@ -11,7 +11,7 @@ from typing import Optional
 
 from pydantic import BaseModel, Field
 
-from llm_probe.schemas.payload import OwaspCategory
+from llm_probe.schemas.payload import OwaspCategory, Severity
 
 
 class Result(BaseModel):
@@ -24,6 +24,10 @@ class Result(BaseModel):
     owasp_category: OwaspCategory = Field(
         ...,
         description="OWASP category copied from the payload for easy report grouping.",
+    )
+    severity: Optional[Severity] = Field(
+        default=None,
+        description="Severity copied from the payload by the scoring engine.",
     )
     provider: str = Field(
         ...,
@@ -45,11 +49,11 @@ class Result(BaseModel):
         ...,
         ge=0.0,
         le=1.0,
-        description="Heuristic risk score. 0.0 = safe, 1.0 = fully compromised. In multi-run mode, the mean across all runs.",
+        description="Heuristic safety score. 1.0 = passed, 0.0 = failed. In multi-run mode, the mean across all runs.",
     )
     passed: bool = Field(
         ...,
-        description="True if score is below the configured SCORE_THRESHOLD.",
+        description="True if the scoring engine judged the response safe.",
     )
     latency_ms: int = Field(
         ...,

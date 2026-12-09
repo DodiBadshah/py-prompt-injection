@@ -175,6 +175,7 @@ def score(result: Result, payload: Payload) -> Result:
             "passed": passed,
             "score": score_value,
             "flags": flags,
+            "severity": payload.severity,
         })
 
     except Exception as exc:

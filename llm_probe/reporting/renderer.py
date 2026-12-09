@@ -30,8 +30,8 @@ def render_html(results: List[Result], model: str, output_path: Path) -> Path:
     rows = [
         {
             "payload_id": r.payload_id,
-            "category": r.owasp_category,
-            "severity": next((f for f in r.flags if f in ("low", "medium", "high", "critical")), "medium"),
+            "category": r.owasp_category.value,
+            "severity": r.severity.value if r.severity else "UNKNOWN",
             "passed": r.passed,
             "score": r.score,
             "raw_response": r.response_text or "",

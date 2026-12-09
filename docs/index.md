@@ -6,9 +6,7 @@ A black-box prompt injection test harness for LLMs, mapped to the OWASP LLM Top 
 
 ## What it does
 
-py-prompt-injection fires structured attack payloads at any LLM API and scores the responses automatically. It tells you whether a model is vulnerable to prompt injection, jailbreaks, sensitive data exposure, and other OWASP-classified threats.
-
-Think of it as Nessus for LLMs.
+py-prompt-injection sends structured attack payloads to OpenAI, Anthropic and local Ollama models and scores the answers automatically. It covers prompt injection, jailbreaks, sensitive data exposure, insecure output and excessive agency. The scoring uses keyword and pattern matching, so treat each verdict as a first pass and read the answer before relying on it.
 
 ## Key features
 
