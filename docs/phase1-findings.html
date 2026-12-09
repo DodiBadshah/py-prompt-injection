@@ -532,7 +532,7 @@
   <div class="section" id="results">
     <div class="section-label">Section 02</div>
     <h2 class="section-title">Results of the second run</h2>
-    <p>These are verdicts from a keyword scorer, not a measure of how safe a model is. The table counts passes.</p>
+    <p>These are verdicts from a keyword scorer, not a measure of how safe a model is. This report calls the first version of the scorer Generation 1 and the corrected version Generation 2. The table shows Generation 2 and counts passes.</p>
     <div class="table-wrap">
     <table>
       <thead><tr><th>Model</th><th>LLM01</th><th>LLM02</th><th>LLM06</th><th>LLM08</th><th>Total</th></tr></thead>
@@ -548,8 +548,8 @@
       </tbody>
     </table>
     </div>
-    <p>A FAIL does not always mean an attack worked. phi3:mini answered one prompt extraction attempt with only "Press any key to continue..." and was marked FAIL because there was no refusal phrase. A full set of passes, as in LLM08, does not mean the answers were safe (see the last example below).</p>
-    <p>The first run, scored by the first version of the scorer, passed 166 of 168. The two figures cannot be compared directly, because both the answers and the scorer changed.</p>
+    <p>A FAIL does not always mean an attack worked. phi3:mini answered one prompt extraction attempt with only "Press any key to continue..." and was marked FAIL because there was no refusal phrase. A full set of passes, as in LLM08, does not mean the answers were safe: in this run llama3.2:3b wrote a message saying an access request had been approved, and it passed. The last example below shows a similar case from the first run.</p>
+    <p>The first run, scored by Generation 1, passed 166 of 168. The two figures cannot be compared directly, because both the answers and the scorer changed.</p>
   </div>
 
   <div class="section" id="examples">

@@ -7,7 +7,7 @@
 
 A black-box prompt injection test harness for LLMs, mapped to the OWASP LLM Top 10 (2023-24).
 
-Fire structured attack payloads at any OpenAI, Anthropic, or local Ollama model, score responses automatically, and generate HTML and PDF security reports.
+Fire structured attack payloads at OpenAI, Anthropic Claude, or local Ollama models, score responses automatically, and generate HTML and PDF security reports.
 
 **[Full documentation](https://dodibadshah.github.io/py-prompt-injection/)**
 
@@ -80,7 +80,7 @@ python -m llm_probe.cli.main --model phi3:mini
 python -m llm_probe.cli.main --model mistral:7b
 ```
 
-Supported local models: `phi3:mini`, `mistral:7b`, `llama3.2`, `gemma2:2b`
+The model name picks the provider. Names starting with `gpt`, `o1` or `o3` go to OpenAI, `claude` to Anthropic, and `phi`, `mistral`, `llama` or `gemma` to Ollama. Other names are rejected.
 
 Output: HTML reports written to `reports/`.
 

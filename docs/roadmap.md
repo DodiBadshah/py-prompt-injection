@@ -13,7 +13,7 @@ This project is Phase 1 of a three-phase LLM security portfolio.
 ## Phase 1 - Prompt Injection Harness (this project)
 
 Covers the four OWASP LLM Top 10 2023-24 categories testable via black-box payload
-firing against any OpenAI, Anthropic, or local Ollama model:
+firing against OpenAI, Anthropic Claude, or local Ollama (phi, mistral, llama, gemma) models:
 
 - LLM01 - Prompt Injection
 - LLM02 - Insecure Output Handling
